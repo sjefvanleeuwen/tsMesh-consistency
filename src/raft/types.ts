@@ -2,7 +2,8 @@
  * Core Raft protocol types and interfaces
  */
 
-export type NodeId = string;
+import type { NodeId, StateMachine } from '../common/index.js';
+
 export type Term = number;
 export type LogIndex = number;
 
@@ -104,10 +105,5 @@ export interface RaftConfig {
   heartbeatInterval: number; // milliseconds
 }
 
-/**
- * State machine interface - apply committed commands
- */
-export interface StateMachine<T = any, R = any> {
-  apply(command: T): R;
-  getState(): any;
-}
+// Re-export common types for convenience
+export type { NodeId, StateMachine };

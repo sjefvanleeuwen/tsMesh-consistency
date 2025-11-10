@@ -9,7 +9,7 @@ export type { StateMachine };
 /**
  * Key-value store state machine
  */
-export class KeyValueStateMachine implements StateMachine<KVCommand, any> {
+export class KeyValueStateMachine implements StateMachine<KVCommand> {
   private store: Map<string, any>;
 
   constructor() {
@@ -36,6 +36,10 @@ export class KeyValueStateMachine implements StateMachine<KVCommand, any> {
 
   getState(): Record<string, any> {
     return Object.fromEntries(this.store.entries());
+  }
+
+  reset(): void {
+    this.store.clear();
   }
 }
 

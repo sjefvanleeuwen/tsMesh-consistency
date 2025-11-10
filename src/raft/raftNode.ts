@@ -2,9 +2,8 @@
  * RaftNode - Complete Raft consensus implementation
  */
 
-import { RaftLog } from './raft-log.js';
-import { Transport } from './transport.js';
-import { StateMachine } from './state-machine.js';
+import { RaftLog } from './raftLog.js';
+import type { RaftTransport } from '../integration/index.js';
 import {
   NodeId,
   Term,
@@ -19,6 +18,7 @@ import {
   RaftRPCResponse,
   LogEntry,
   LeaderState,
+  StateMachine,
 } from './types.js';
 
 // Timers declaration
@@ -37,7 +37,7 @@ export class RaftNode<T = any> {
   // Raft state
   private state: RaftState;
   private log: RaftLog<T>;
-  private transport: Transport<T>;
+  private transport: RaftTransport<T>;
   private stateMachine: StateMachine<T>;
 
   // Volatile state
@@ -55,7 +55,7 @@ export class RaftNode<T = any> {
 
   constructor(
     config: RaftConfig,
-    transport: Transport<T>,
+    transport: RaftTransport<T>,
     stateMachine: StateMachine<T>,
     initialLog?: RaftLog<T>
   ) {
@@ -375,7 +375,7 @@ export class RaftNode<T = any> {
         leaderCommit: this.commitIndex,
       };
 
-      this.transport.send(peer, request).then((response) => {
+      this.transport.send(peer, request).then((response: RaftRPCResponse) => {
         if (response.type === 'AppendEntriesResponse') {
           this.handleAppendEntriesResponse(peer, nextIndex, entries.length, response);
         }

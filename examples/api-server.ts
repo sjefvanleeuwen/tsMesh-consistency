@@ -50,7 +50,7 @@ export class APIServer {
 
   private setupRoutes() {
     // Health check
-    this.app.get('/health', (req: Request, res: Response) => {
+    this.app.get('/health', (_req: Request, res: Response) => {
       res.json({
         status: 'ok',
         nodeId: this.nodeId,
@@ -59,7 +59,7 @@ export class APIServer {
     });
 
     // Get cluster status
-    this.app.get('/cluster/status', (req: Request, res: Response) => {
+    this.app.get('/cluster/status', (_req: Request, res: Response) => {
       res.json(this.raft.getClusterInfo());
     });
 
@@ -76,7 +76,7 @@ export class APIServer {
     });
 
     // Get all data (for debugging)
-    this.app.get('/data', (req: Request, res: Response) => {
+    this.app.get('/data', (_req: Request, res: Response) => {
       const state = this.raft.getState();
       res.json({ data: state, cluster: this.raft.getClusterInfo() });
     });

@@ -1,16 +1,22 @@
 /**
- * tsMesh-consistency - Raft Consensus Implementation
+ * tsMesh-consistency - Distributed Consistency Implementations
  * 
- * A complete, strongly-consistent distributed consensus implementation using the Raft algorithm.
+ * Provides both strong consistency (Raft) and eventual consistency (CRDT) implementations.
  */
 
-export { RaftNode } from './raft-node.js';
-export { RaftLog } from './raft-log.js';
-export { InMemoryTransport } from './transport.js';
-export { KeyValueStateMachine } from './state-machine.js';
+// Common types
+export type { NodeId, StateMachine } from './common/index.js';
+
+// Raft (Strong Consistency)
+export {
+  RaftNode,
+  RaftLog,
+  InMemoryTransport,
+  KeyValueStateMachine,
+  RaftState,
+} from './raft/index.js';
 
 export type {
-  NodeId,
   Term,
   LogIndex,
   LogEntry,
@@ -25,8 +31,16 @@ export type {
   PersistentState,
   VolatileState,
   LeaderState,
-  StateMachine,
-} from './types.js';
+  RaftTransport,
+} from './raft/index.js';
 
-export { RaftState } from './types.js';
-export type { Transport } from './transport.js';
+// CRDT (Eventual Consistency)
+export {
+  GCounter,
+  LWWRegister,
+  ORSet,
+  CRDTNode,
+  InMemoryCRDTTransport,
+} from './crdt/index.js';
+
+export type { CRDTTransport } from './crdt/index.js';

@@ -1,8 +1,11 @@
 /**
- * Transport layer for RPC communication between Raft nodes
+ * In-Memory Transport Implementation for Raft
+ * 
+ * Provides in-memory RPC transport for testing and local examples.
  */
 
 import { NodeId, RaftRPCRequest, RaftRPCResponse } from './types.js';
+import type { RaftTransport } from '../integration/index.js';
 
 // Node.js timers
 declare global {
@@ -10,17 +13,9 @@ declare global {
 }
 
 /**
- * Transport interface for sending RPCs between nodes
- */
-export interface Transport<T = any> {
-  send(to: NodeId, message: RaftRPCRequest<T>): Promise<RaftRPCResponse>;
-  broadcast(peers: NodeId[], message: RaftRPCRequest<T>): Promise<RaftRPCResponse[]>;
-}
-
-/**
  * In-memory transport for testing (simulates network)
  */
-export class InMemoryTransport<T = any> implements Transport<T> {
+export class InMemoryTransport<T = any> implements RaftTransport<T> {
   private handlers: Map<NodeId, (message: RaftRPCRequest<T>) => Promise<RaftRPCResponse>>;
   private networkDelay: number;
   private dropRate: number;
